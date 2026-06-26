@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Tracker — User Guide</title>
+<meta name="description" content="A field guide to the household budget spreadsheet: setup, the monthly process, the three trackers, year-end reset, and troubleshooting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+CiAgPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iIzE2MjEyQyIvPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KICA8bGluZSB4MT0iMiIgeTE9IjcuMyIgeDI9IjE4IiB5Mj0iNy4zIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPGxpbmUgeDE9IjIiIHkxPSIxMy42IiB4Mj0iMTgiIHkyPSIxMy42IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CiAgPGxpbmUgeDE9IjcuMyIgeTE9IjIiIHgyPSI3LjMiIHkyPSIxOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIvPgogIDxsaW5lIHgxPSIxMy42IiB5MT0iMiIgeDI9IjEzLjYiIHkyPSIxOCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIvPgo8L3N2Zz4K">
+<style>
+  :root{
+    --ink:#1B2733;
+    --ink-soft:#56636F;
+    --paper:#F2F1EA;
+    --paper-card:#FFFFFF;
+    --paper-deep:#E7E3D6;
+    --line:#D7D4C7;
+    --navy:#16212C;
+    --navy-soft:#223141;
+    --blue:#2C5F8B;
+    --blue-soft:#E6EEF5;
+    --green:#3F6F54;
+    --green-soft:#E6EEE9;
+    --gold:#A87A22;
+    --gold-soft:#F5ECD7;
+    --clay:#B2604D;
+    --clay-soft:#F5E3DF;
+    --brick:#7E2B23;
+    --brick-soft:#F0DAD6;
+    --radius:10px;
+    --maxw:960px;
+    --navh:64px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:700;
+    line-height:1.15;
+    margin:0 0 .5em;
+    color:var(--ink);
+  }
+
+  a{color:var(--blue);}
+  code,.mono{font-family:var(--font-mono); font-size:.92em;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- sticky top navigation ---------- */
+  .topnav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--navy);
+    border-bottom:1px solid #0E161E;
+    box-shadow:0 6px 18px -10px rgba(0,0,0,.35);
+  }
+  .topnav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+    height:var(--navh);
+    display:flex;
+    align-items:center;
+    gap:28px;
+  }
+  .wordmark{
+    display:flex; align-items:center; gap:9px;
+    font-family:var(--font-display); font-weight:700; font-size:15px;
+    color:#fff; text-decoration:none; flex:0 0 auto;
+  }
+  .nav-tabs{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    flex:1 1 auto;
+    scrollbar-width:none;
+  }
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .navtab{
+    flex:0 0 auto;
+    font-family:var(--font-mono);
+    font-size:13px;
+    font-weight:600;
+    color:#A9B6C0;
+    background:transparent;
+    border:none;
+    border-radius:7px;
+    padding:9px 14px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .15s,color .15s;
+  }
+  .navtab:hover{color:#fff; background:#22323F;}
+  .navtab.active{color:var(--navy); background:#fff;}
+  .navtab:focus-visible{outline:2px solid #6FA8D8; outline-offset:2px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 36px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--ink-soft); background:var(--paper-deep); border:1px solid var(--line);
+    padding:5px 10px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(30px,5vw,46px); max-width:16ch;}
+  .hero .lede{font-size:18px; color:var(--ink-soft); max-width:50ch; margin-top:14px;}
+
+  .hero-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; margin-top:36px;}
+  @media (max-width:760px){.hero-grid{grid-template-columns:1fr; gap:26px;}}
+
+  .ledger-card{
+    background:var(--navy); color:#EDEFEF; border-radius:14px;
+    padding:24px 24px 20px; position:relative; overflow:hidden;
+    box-shadow:0 18px 40px -16px rgba(22,33,44,.45);
+  }
+  .ledger-card::before{
+    content:""; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:100% 28px, 34px 100%; pointer-events:none;
+  }
+  .lc-title{font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:#9FB0BC; position:relative; z-index:1;}
+  .lc-row{display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.08); position:relative; z-index:1; font-family:var(--font-mono); font-size:14px;}
+  .lc-row .lbl{color:#C7D0D6;}
+  .lc-row .val{font-weight:600;}
+  .lc-row.neg .val{color:#E3A89A;}
+  .lc-row.total{border-bottom:none; margin-top:6px; padding-top:14px;}
+  .lc-row.total .lbl{font-family:var(--font-display); font-weight:600; color:#EDEFEF; font-size:13.5px; text-transform:uppercase; letter-spacing:.05em;}
+  .lc-row.total .val{font-family:var(--font-display); font-size:21px; color:#7FCBA4;}
+  .lc-check{position:relative; z-index:1; margin-top:4px; font-size:12.5px; color:#9FB0BC;}
+
+  .hero-side h3{font-size:14px; margin-bottom:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); font-weight:600;}
+  .stat-list{display:flex; flex-direction:column; gap:12px;}
+  .stat-item{background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); padding:13px 15px; display:flex; gap:12px; align-items:flex-start;}
+  .stat-item .num{font-family:var(--font-display); font-weight:700; font-size:19px; color:var(--blue); flex:0 0 auto; min-width:26px;}
+  .stat-item p{margin:0; font-size:14px; color:var(--ink-soft);}
+  .stat-item strong{color:var(--ink); font-weight:600;}
+
+  /* ---------- generic section ---------- */
+  section{padding:54px 0; border-top:1px solid var(--line); scroll-margin-top:calc(var(--navh) + 16px);}
+  section .kicker{font-family:var(--font-mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px;}
+  section h2{font-size:clamp(24px,3.4vw,30px); margin-bottom:6px;}
+  section .dek{color:var(--ink-soft); max-width:64ch; font-size:16px; margin-bottom:30px;}
+
+  h3.sub-h{font-size:19px; margin-top:42px; padding-top:6px;}
+  h3.sub-h:first-of-type{margin-top:0;}
+  .sub-eyebrow{display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+
+  /* sub-nav pills (used inside Trackers) */
+  .subnav{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .subnav a{
+    font-family:var(--font-mono); font-size:12.5px; font-weight:600;
+    color:var(--ink-soft); background:var(--paper-card); border:1px solid var(--line);
+    padding:7px 13px; border-radius:999px; text-decoration:none;
+  }
+  .subnav a:hover{border-color:var(--blue); color:var(--blue);}
+
+  /* badges */
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;}
+  .badge{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:7px; border:1px solid transparent;}
+  .badge.edit{background:var(--blue-soft); color:var(--blue); border-color:#cddbe9;}
+  .badge.locked{background:var(--paper-deep); color:var(--ink-soft); border-color:var(--line);}
+  .badge.dropdown{background:var(--gold-soft); color:var(--gold); border-color:#e9d8b1;}
+
+  /* callouts */
+  .callout{border-radius:var(--radius); padding:16px 18px; margin:20px 0; border-left:4px solid; font-size:15px;}
+  .callout p{margin:0 0 8px;}
+  .callout p:last-child{margin-bottom:0;}
+  .callout .ct-label{display:block; font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; font-weight:600; margin-bottom:6px;}
+  .callout.tip{background:var(--green-soft); border-color:var(--green);}
+  .callout.tip .ct-label{color:var(--green);}
+  .callout.warn{background:var(--clay-soft); border-color:var(--clay);}
+  .callout.warn .ct-label{color:var(--clay);}
+  .callout.note{background:var(--blue-soft); border-color:var(--blue);}
+  .callout.note .ct-label{color:var(--blue);}
+
+  /* mini spreadsheet table */
+  .sheet-wrap{margin:22px 0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--paper-card);}
+  .sheet-cap{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); padding:9px 14px; background:var(--paper-deep); border-bottom:1px solid var(--line);}
+  table.sheet-table{width:100%; border-collapse:collapse; font-size:14px;}
+  table.sheet-table thead.colletters th{font-family:var(--font-mono); font-size:11px; color:#9AA3AA; background:#FAFAF7; border-bottom:1px solid var(--line); padding:4px 10px; font-weight:500; text-align:left;}
+  table.sheet-table thead.headerrow th{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); font-weight:600; font-size:13px; background:#fff;}
+  table.sheet-table td{padding:8px 10px; border-bottom:1px solid #EFEDE3; font-family:var(--font-mono); font-size:13.5px;}
+  table.sheet-table tbody tr:last-child td{border-bottom:none;}
+  table.sheet-table tbody tr.zebra{background:#FBFAF6;}
+  table.sheet-table td.amt{text-align:right;}
+  table.sheet-table td.neg{color:var(--brick);}
+  table.sheet-table td.pos{color:var(--green);}
+  table.sheet-table tr.total-row td{font-weight:700; border-top:2px solid var(--ink); background:#fff;}
+  table.sheet-table tr.check-row td{font-weight:700; background:var(--green-soft); color:var(--green);}
+
+  .pct-chip{display:inline-block; padding:2px 8px; border-radius:5px; font-size:12.5px; font-weight:600;}
+  .pct-chip.brick{background:var(--brick); color:#fff;}
+  .pct-chip.clay{background:var(--clay-soft); color:var(--clay);}
+  .pct-chip.gold{background:var(--gold-soft); color:var(--gold);}
+  .pct-chip.grey{background:#EDEBE2; color:var(--ink-soft);}
+
+  /* legend strip */
+  .legend{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 28px;}
+  .legend-item{flex:1 1 160px; border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; background:var(--paper-card);}
+  .legend-item .swatch{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:middle;}
+  .legend-item .lt{font-family:var(--font-mono); font-weight:600; font-size:13px;}
+  .legend-item p{margin:6px 0 0; font-size:13px; color:var(--ink-soft);}
+
+  /* data flow diagram */
+  .flow{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; margin:28px 0 10px;}
+  @media (max-width:680px){.flow{grid-template-columns:1fr;} .flow .arrowcol{transform:rotate(90deg); margin:6px auto;}}
+  .flow-col h4{font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:12px;}
+  .flow-col{display:flex; flex-direction:column; gap:10px;}
+  .flow-card{border:1px solid var(--line); background:var(--paper-card); border-radius:var(--radius); padding:13px 15px;}
+  .flow-card.input{border-left:4px solid var(--blue);}
+  .flow-card.output{border-left:4px solid var(--ink-soft);}
+  .flow-card strong{display:block; font-size:14.5px; margin-bottom:2px;}
+  .flow-card span{font-size:13px; color:var(--ink-soft);}
+  .arrowcol{font-size:26px; color:var(--ink-soft); text-align:center;}
+
+  /* numbered timeline */
+  .timeline{list-style:none; margin:28px 0 0; padding:0; position:relative;}
+  .timeline::before{content:""; position:absolute; left:19px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .timeline li{position:relative; padding:0 0 30px 56px;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline .step-num{position:absolute; left:0; top:0; width:40px; height:40px; border-radius:50%; background:var(--navy); color:#fff; font-family:var(--font-display); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px;}
+  .timeline h4{margin:2px 0 6px; font-size:16.5px;}
+  .timeline p{margin:0; color:var(--ink-soft); font-size:15px; max-width:62ch;}
+
+  /* steps row (year-end) */
+  .steps-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0;}
+  @media (max-width:760px){.steps-row{grid-template-columns:1fr;}}
+  .step-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--paper-card); padding:16px;}
+  .step-card .sc-num{font-family:var(--font-mono); font-size:12px; color:var(--gold); font-weight:600; margin-bottom:6px;}
+  .step-card h4{font-size:15px; margin-bottom:6px;}
+  .step-card p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+  /* faq */
+  .faq-item{border-top:1px solid var(--line); padding:20px 0; display:grid; grid-template-columns:34px 1fr; gap:14px;}
+  .faq-item:first-child{border-top:none; padding-top:0;}
+  .faq-item .q-mark{font-family:var(--font-mono); color:var(--ink-soft); font-size:13px; padding-top:2px;}
+  .faq-item h4{font-size:16px; margin-bottom:6px;}
+  .faq-item p{margin:0 0 8px; color:var(--ink-soft);}
+
+  /* keycap */
+  .kbd-row{display:flex; align-items:center; gap:14px; margin:18px 0; flex-wrap:wrap;}
+  .kbd-group{display:flex; align-items:center; gap:14px;}
+  .kbd-platform{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; min-width:48px;}
+  .kbd{display:inline-flex; align-items:center; gap:4px;}
+  .key{
+    font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--ink);
+    background:#fff; border:1px solid var(--line); border-bottom-width:2px;
+    border-radius:6px; padding:6px 10px; box-shadow:0 1px 0 var(--line);
+  }
+  .key + .key{margin-left:2px;}
+
+  /* code block */
+  .code-wrap{margin:20px 0; border-radius:var(--radius); overflow:hidden; border:1px solid #0E161E;}
+  .code-cap{
+    font-family:var(--font-mono); font-size:12px; color:#9FB0BC;
+    background:#0E161E; padding:9px 14px; border-bottom:1px solid #233140;
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  pre.code-block{
+    margin:0; padding:18px 20px; background:var(--navy); color:#D7E1E8;
+    font-family:var(--font-mono); font-size:13px; line-height:1.65;
+    overflow-x:auto;
+  }
+  pre.code-block .cm{color:#7E93A3;}
+  pre.code-block .kw{color:#E3A89A;}
+  pre.code-block .fn{color:#9FCBE0;}
+  pre.code-block .str{color:#B7D8B0;}
+
+  footer{padding:50px 0 36px; color:var(--ink-soft); font-size:13.5px;}
+  footer .wrap{border-top:1px solid var(--line); padding-top:24px;}
+
+  ul.plain{padding-left:1.15em; margin:14px 0;}
+  ul.plain li{margin-bottom:8px; color:var(--ink-soft); font-size:15px;}
+  ul.plain li strong{color:var(--ink);}
+  ol.plain{padding-left:1.3em; margin:14px 0;}
+  ol.plain li{margin-bottom:8px; color:var(--ink-soft); font-size:15px;}
+  p{color:var(--ink-soft);}
+  .body-copy p{margin:0 0 14px;}
+  .body-copy strong{color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <a class="wordmark" href="#top">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="18" height="18" rx="2" stroke="#fff" stroke-width="1.4"/>
+        <line x1="1" y1="7.3" x2="19" y2="7.3" stroke="#fff" stroke-width="1.1"/>
+        <line x1="1" y1="13.6" x2="19" y2="13.6" stroke="#fff" stroke-width="1.1"/>
+        <line x1="7.3" y1="1" x2="7.3" y2="19" stroke="#fff" stroke-width="1.1"/>
+        <line x1="13.6" y1="1" x2="13.6" y2="19" stroke="#fff" stroke-width="1.1"/>
+      </svg>
+      Budget Tracker
+    </a>
+    <nav class="nav-tabs" aria-label="Section navigation" id="nav-tabs">
+      <a class="navtab" data-target="setup" href="#setup">1. Setup</a>
+      <a class="navtab" data-target="monthly-process" href="#monthly-process">2. Monthly Process</a>
+      <a class="navtab" data-target="trackers" href="#trackers">3. Trackers</a>
+      <a class="navtab" data-target="year-end" href="#year-end">4. Year-End</a>
+      <a class="navtab" data-target="troubleshooting" href="#troubleshooting">5. Troubleshooting</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero" id="top">
+    <span class="eyebrow">● Reconciled when it's $0.00</span>
+    <h1>Monthly Budget</h1>
+    <p class="lede">A how to guide to running this budget tracker — getting it set up, the monthly rhythm, what each tracker shows you, and what to do when something looks off.</p>
+
+    <div class="hero-grid">
+      <div class="ledger-card">
+        <span class="lc-title">Yearly Tracker — June 2026 — Both</span>
+        <div class="lc-row"><span class="lbl">Income</span><span class="val">$9,000.00</span></div>
+        <div class="lc-row neg"><span class="lbl">Expenses</span><span class="val">−$7,025.00</span></div>
+        <div class="lc-row neg"><span class="lbl">Savings &amp; investments recorded</span><span class="val">−$1,975.00</span></div>
+        <div class="lc-row total"><span class="lbl">Check</span><span class="val">$0.00</span></div>
+        <p class="lc-check">✓ Reconciled — income, expenses and savings all line up.</p>
+      </div>
+      <div class="hero-side">
+        <h3>The short version</h3>
+        <div class="stat-list">
+          <div class="stat-item"><span class="num">3</span><p><strong>Sheets you actually type into:</strong> Transactions, Budgets and Map.</p></div>
+          <div class="stat-item"><span class="num">3</span><p><strong>Sheets that do the math for you:</strong> Yearly Tracker, Budget Tracker and Monthly Tracker.</p></div>
+          <div class="stat-item"><span class="num">1</span><p><strong>Number to watch every month:</strong> the Check, bottom of the Yearly Tracker. It should land on <span class="mono">$&nbsp;−</span>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1. SETUP ============ -->
+  <section class="wrap" id="setup">
+    <div class="kicker">Section 1</div>
+    <h2>Setup</h2>
+    <p class="dek">Everything here happens once — when you first get this template, and again each year when you build the next year's budget.</p>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">1.1</span>Get your bearings</h3>
+    <p>Every sheet in this workbook is either a place you record real life, or a place that quietly does the arithmetic so you don't have to. Knowing which is which is most of what you need to use this well.</p>
+
+    <div class="flow">
+      <div class="flow-col">
+        <h4>You type into these</h4>
+        <div class="flow-card input"><strong>Transactions</strong><span>Every dollar in and out, by date and category</span></div>
+        <div class="flow-card input"><strong>Budgets</strong><span>What you plan to spend, earn and save, by month</span></div>
+        <div class="flow-card input"><strong>Map</strong><span>Which merchant names mean which category</span></div>
+      </div>
+      <div class="arrowcol">→</div>
+      <div class="flow-col">
+        <h4>These do the math for you</h4>
+        <div class="flow-card output"><strong>Yearly Tracker</strong><span>The whole financial year, plan vs. actual</span></div>
+        <div class="flow-card output"><strong>Budget Tracker</strong><span>Your annual budget, laid out clearly</span></div>
+        <div class="flow-card output"><strong>Monthly Tracker</strong><span>One month, category by category</span></div>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <span class="ct-label">Rule of thumb</span>
+      <p>If a sheet's name ends in "Tracker," it's read-only by design — formulas pull everything from Transactions and Budgets automatically. The only exceptions are two renameable category slots, covered below. Everywhere else, if you're typing a number into a Tracker sheet, something's gone sideways.</p>
+    </div>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">1.2</span>The Map sheet</h3>
+    <div class="badges">
+      <span class="badge edit">✏️ Description Map — edit as new merchants appear</span>
+      <span class="badge edit">✏️ Month &amp; Year Map — extend once a year</span>
+    </div>
+    <div class="body-copy">
+      <p><strong>Description Map</strong> is the dictionary that turns a bank statement line like "WOOLWORTHS 1183 WNTWORTHVIL AUS" into the category "Groceries" without you lifting a finger. Every description you've ever categorised lives here, paired with its category. Early on you'll add new ones constantly; within a few months, 80% of your spending repeats at the same handful of places and new entries become rare.</p>
+    </div>
+    <div class="sheet-wrap">
+      <div class="sheet-cap">Resolving an unrecognised transaction</div>
+      <table class="sheet-table">
+        <thead class="headerrow"><tr><th>Description</th><th>Map</th><th>Duplicate</th></tr></thead>
+        <tbody><tr><td>BWS MERRYLANDS AUS</td><td>Dining/Drinks</td><td>N</td></tr></tbody>
+      </table>
+    </div>
+    <p>When a transaction's description has never been seen before, its Category shows <span class="mono">UNMAPPED</span>, highlighted red. Copy the exact description into a new row in column B here, choose a category from the dropdown in column C, and check column D says <span class="mono">N</span> — if it says <span class="mono">Y</span>, that description already exists elsewhere in the table; delete the row you just added instead of creating a duplicate. The moment you save, every matching row on the Transactions sheet updates itself.</p>
+    <p style="margin-top:18px;"><strong>Month Map &amp; Year Map</strong> exist purely to make the date-driven formulas elsewhere work — turning a date into its financial year, or a year-and-month into a sortable key. You won't touch them month to month, but once a year you'll extend both with twelve new rows for the upcoming year — see <a href="#year-end">Year-End</a>.</p>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">1.3</span>Building your budget</h3>
+    <div class="badges"><span class="badge edit">✏️ Build once a year, tweak as life changes</span></div>
+    <div class="body-copy">
+      <p>This is the heaviest lift in the whole workbook — and it's a "set it once" job, done on the <strong>Budgets</strong> sheet. For every month, you'll set a planned amount against every Expense, Income and Savings category. A good way in: figure out your rough monthly average per category from past statements, then round it sensibly — groceries averaging $300 might get budgeted at $350; a "shopping" category might get an annual target divided by twelve.</p>
+      <p>Then layer one-off costs onto the months they actually land in: car insurance in November, an electricity bill in August, a council rates notice in February. Some months you'll spend nothing in a category and everything in another — that's normal. The point isn't perfect monthly precision, it's tracking whether you're ahead or behind your savings goal <em>for the year</em>.</p>
+      <p>For travel, put the trip's <em>full</em> planned cost in the month the trip happens — even though flights and hotels might actually get paid for earlier. When the trip's done, the real costs go into Transactions as actuals.</p>
+    </div>
+
+    <p style="margin-top:24px;"><strong>Finding your monthly savings number:</strong> once you've entered a month's Expenses, Income, Travel and Investments, select that whole block of numbers — bottom-right of Google Sheets shows a quick total (click it and choose <strong>SUM</strong> if it's showing something else). That total is what you then type in as the Cash row.</p>
+
+    <div class="sheet-wrap">
+      <div class="sheet-cap">Example — May 2026, Person 1</div>
+      <table class="sheet-table">
+        <thead class="headerrow"><tr><th>Category</th><th>Section</th><th class="amt">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Expenses (all categories)</td><td>Expenses</td><td class="amt neg">−$4,000.00</td></tr>
+          <tr class="zebra"><td>Brisbane trip</td><td>Travel</td><td class="amt neg">−$500.00</td></tr>
+          <tr><td>Paycheck</td><td>Income</td><td class="amt pos">$6,000.00</td></tr>
+          <tr class="zebra"><td>Shares purchase</td><td>Investments</td><td class="amt pos">$500.00</td></tr>
+          <tr class="total-row"><td>Quick sum (select all four rows above)</td><td></td><td class="amt">$1,000.00</td></tr>
+          <tr class="check-row"><td>→ Type this into the Cash row</td><td>Savings</td><td class="amt">$1,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <span class="ct-label">💡 Pro tip</span>
+      <p>Filter the sheet by Persona and work through one person's whole year before starting the other — it's far harder to accidentally double an entry that way. The first time through, go slowly: even month by month is fine.</p>
+    </div>
+
+    <p style="margin-top:18px;">Once a month or two is in, open <a href="#tracker-budget">Budget Tracker</a> (in the Trackers section) as a sanity check — it lays your whole plan out by category and shows what share of your income you're planning to spend versus save, before you've locked in a full year.</p>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">1.4</span>Personalising it</h3>
+    <p class="sub-eyebrow" style="margin-bottom:14px;">Renaming "Person 1" and "Person 2"</p>
+    <div class="callout warn">
+      <span class="ct-label">⚠ Read this before you touch it</span>
+      <p>"Person 1" and "Person 2" aren't stored in one tidy settings cell — they're typed directly into hundreds of formulas across the Yearly Tracker and Monthly Tracker, <em>and</em> into three separate dropdown lists (the Persona filter on the Yearly Tracker, the Persona filter on the Monthly Tracker, and the Persona column on the Transactions sheet). Renaming properly means updating all of it consistently.</p>
+    </div>
+    <ul class="plain">
+      <li><strong>Safest option:</strong> leave the labels as "Person 1" / "Person 2" and just remember who's who. Nothing to break, nothing to maintain.</li>
+      <li><strong>If you want real names:</strong> in Google Sheets, use <span class="mono">Edit → Find and replace</span> (or <span class="mono">Ctrl/Cmd + H</span>), tick <em>"Also search within formulas"</em> and <em>"Search all sheets,"</em> and replace <span class="mono">Person 1</span> with the real name — then repeat for <span class="mono">Person 2</span>. Do one person at a time.</li>
+      <li>Afterwards, separately update the three dropdown lists above so they show the new names too — Find &amp; Replace on formulas won't touch dropdown list options.</li>
+      <li>Test it: enter one transaction for each person and confirm both the dropdown and the totals still behave before you trust it with real history.</li>
+    </ul>
+
+    <p class="sub-eyebrow" style="margin:30px 0 14px;">Adding your own categories</p>
+    <div class="body-copy">
+      <p>Expenses gives you two free slots — <span class="mono">Blank Category 1</span> and <span class="mono">Blank Category 2</span> — on both the Yearly Tracker and the Monthly Tracker. Type your category name directly over the placeholder text on <em>both</em> sheets.</p>
+    </div>
+    <div class="callout warn">
+      <span class="ct-label">⚠ The one rule that matters here</span>
+      <p>Whatever you rename it to, it must say <em>exactly</em> the same thing on every sheet that lists it — Yearly Tracker, Monthly Tracker, and the category dropdown in Map. If one sheet still says "Blank Category 1" while another has been renamed to, say, "Home Improvements," that category's spending will quietly disappear from whichever sheet wasn't updated — it's still counted in your totals and the Check, just invisible in the category breakdown. Rename it everywhere in one sitting, then confirm by entering one transaction in that category and checking it shows up correctly on both Trackers.</p>
+    </div>
+    <p><strong>Income and Savings categories are fixed</strong> (Paycheck/Gifts/Sales/Other and Cash/Travel/Investments) — there's no free slot for these, and adding one means editing formulas across three sheets. Not a first-week job.</p>
+  </section>
+
+  <!-- ============ 2. MONTHLY PROCESS ============ -->
+  <section class="wrap" id="monthly-process">
+    <div class="kicker">Section 2</div>
+    <h2>Monthly Process</h2>
+    <p class="dek">How you actually use this thing once it's set up: a short, repeating loop, not a daily chore.</p>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">2.1</span>The weekly routine</h3>
+    <ol class="timeline">
+      <li>
+        <span class="step-num">1</span>
+        <h4>Download the week's transactions</h4>
+        <p>Log into each bank or card account and export (or copy/paste) the transaction list. You only really need three columns from the bank: date, description, amount.</p>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <h4>Tag each line: Person 1, Person 2, or Both</h4>
+        <p>Go line by line in your raw export and mark who it belongs to. Weekly batches keep descriptions fresh in your memory — leave it a month and you won't recognise half of them.</p>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <h4>Split the "Both" lines in half</h4>
+        <p>For anything tagged Both, halve the amount, duplicate the row, and relabel the copy. A $84.20 dinner becomes two rows of $42.10 — one for each person.</p>
+        <div class="sheet-wrap" style="margin-top:14px;">
+          <div class="sheet-cap">Example — a shared dinner, split in two</div>
+          <table class="sheet-table">
+            <thead class="colletters"><tr><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th></tr></thead>
+            <thead class="headerrow"><tr><th>Date</th><th>Card</th><th>Description</th><th class="amt">Amount</th><th>Category</th><th>Persona</th></tr></thead>
+            <tbody>
+              <tr><td>14/06/2026</td><td>AP – WBC</td><td>HAYAT TURKISH CUISINE Merrylands AUS</td><td class="amt neg">−$42.10</td><td>Dining/Drinks</td><td>Person 1</td></tr>
+              <tr class="zebra"><td>14/06/2026</td><td>AP – WBC</td><td>HAYAT TURKISH CUISINE Merrylands AUS</td><td class="amt neg">−$42.10</td><td>Dining/Drinks</td><td>Person 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <h4>Paste, column by column</h4>
+        <p>Copy dates into column D (FY and Month fill themselves in), then Card, Description, the halved Amount, and finally Persona into column I. Watch the Category column — anything showing <span class="mono">UNMAPPED</span> in red needs a quick trip to <a href="#setup">Map</a>.</p>
+      </li>
+      <li>
+        <span class="step-num">5</span>
+        <h4>Run the resort macro, then move to the next card</h4>
+        <p>Once one card's transactions are in, run the macro below to sort everything back into date order before you paste the next card's batch in underneath.</p>
+          <div class="kbd-row">
+      <div class="kbd-group"><span class="kbd-platform">Mac</span><span class="kbd"><span class="key">⌘</span><span class="key">⌥ Option</span><span class="key">⇧ Shift</span><span class="key">2</span></span></div>
+      <div class="kbd-group"><span class="kbd-platform">Windows</span><span class="kbd"><span class="key">Ctrl</span><span class="key">Alt</span><span class="key">Shift</span><span class="key">2</span></span></div>
+    </div>
+      </li>
+    </ol>
+
+    <div class="callout note" style="margin-top:30px;">
+      <span class="ct-label">ℹ Income &amp; Savings are easier</span>
+      <p><strong>Income:</strong> use the date it actually landed, or just pick any date in the month — type a description ("Company X Salary"), the amount, and a category.</p>
+      <p><strong>Savings:</strong> three kinds live here. <strong>Cash</strong> (money that stayed in the bank — enter as a positive number), <strong>Investments</strong> (shares, ETFs, anything you bought — also positive), and <strong>Travel</strong> (it's really spending, so enter it as a <em>negative</em> number, and track the trip's costs separately as they come in).</p>
+    </div>
+
+    <h3 class="sub-h"><span class="sub-eyebrow">2.3</span>Month-end: reading the Check</h3>
+    <ol class="timeline">
+      <li><span class="step-num">1</span><h4>Wait it out</h4><p>Give it about a week after the month closes so every statement has fully settled before you trust the numbers.</p></li>
+      <li><span class="step-num">2</span><h4>Open the Yearly Tracker</h4><p>Set the filters to that month's year and your Persona, and look at the Check figure at the bottom.</p></li>
+      <li><span class="step-num">3</span><h4>File the leftover amount</h4><p>Say the Check reads <span class="mono">$1,475</span> — that's $1,475 of income that hasn't been filed anywhere yet. Add a row in Transactions → Savings (columns S–Y): Description <span class="mono">"Savings (Income − {Expenses + Investments})"</span>, Amount <span class="mono">1475</span>, Category <span class="mono">Cash</span>. If you came out behind instead, enter the amount as negative.</p></li>
+      <li><span class="step-num">4</span><h4>Confirm it lands on zero</h4><p>Back on the Yearly Tracker, the Check should now read <span class="mono">$ −</span>. If it doesn't, a transaction for that month is missing, mis-dated, or mis-categorised somewhere.</p></li>
+    </ol>
+
+    <div class="sheet-wrap">
+      <div class="sheet-cap">Worked example — June 2026, Both</div>
+      <table class="sheet-table">
+        <thead class="headerrow"><tr><th></th><th class="amt">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Income — Actual</td><td class="amt pos">$9,000.00</td></tr>
+          <tr class="zebra"><td>Expenses — Actual</td><td class="amt neg">−$7,025.00</td></tr>
+          <tr><td>Investments recorded</td><td class="amt pos">$500.00</td></tr>
+          <tr class="zebra"><td>Travel recorded</td><td class="amt">$0.00</td></tr>
+          <tr><td>Check before filing Cash</td><td class="amt">$1,475.00</td></tr>
+          <tr class="zebra"><td>Cash row added (Income − Expenses − Investments)</td><td class="amt pos">$1,475.00</td></tr>
+          <tr class="check-row"><td>Check after</td><td class="amt">$0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 3. TRACKERS ============ -->
+  <section class="wrap" id="trackers">
+    <div class="kicker">Section 3</div>
+    <h2>Trackers</h2>
+    <p class="dek">The three read-only sheets that turn what you've entered into something you can actually look at. All three update instantly from filters in the top-right — never type numbers into any of them.</p>
+
+    <div class="subnav">
+      <a href="#tracker-yearly">Yearly Tracker</a>
+      <a href="#tracker-budget">Budget Tracker</a>
+      <a href="#tracker-monthly">Monthly Tracker</a>
+    </div>
+
+    <h3 class="sub-h" id="tracker-yearly"><span class="sub-eyebrow">3.1</span>Yearly Tracker</h3>
+    <div class="badges">
+      <span class="badge locked">🔒 Formula-driven — don't type numbers here</span>
+      <span class="badge edit">✏️ Two cells you CAN edit: the Blank Category names</span>
+      <span class="badge dropdown">▾ Year &amp; Persona filters, top right</span>
+    </div>
+    <div class="body-copy">
+      <p>Two dropdowns — <strong>Year</strong> and <strong>Persona</strong> (Both / Person 1 / Person 2) — control everything on the page. Under them sits a small chart of the <strong>variance to plan</strong> — how much extra you saved or spent each month — followed by bar charts comparing your full-year goal, your year-to-date goal, and where you actually are.</p>
+      <p>Below that, the sheet splits into blocks: <strong>Overall</strong>, <strong>Expenses</strong> (by category), <strong>Expense Variance</strong>, <strong>Travel Variance</strong>, <strong>Income</strong>, and <strong>Savings</strong> — each showing Goal for the year, Goal so far, Actual, and the difference. Right at the bottom sits the <strong>Check</strong>: see <a href="#monthly-process">Monthly Process</a> for how to use it every month.</p>
+    </div>
+    <div class="sheet-wrap">
+      <div class="sheet-cap">Overall block — illustrative, Persona: Both, Year: 2026</div>
+      <table class="sheet-table">
+        <thead class="headerrow"><tr><th></th><th>Jun 2026</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Income — Actual</td><td class="amt pos">$9,000.00</td><td>Actual</td></tr>
+          <tr class="zebra"><td>Expenses — Actual</td><td class="amt neg">−$7,025.00</td><td>Actual</td></tr>
+          <tr><td>Savings recorded (Cash)</td><td class="amt pos">$1,475.00</td><td>Actual</td></tr>
+          <tr class="zebra"><td>Investments recorded</td><td class="amt pos">$500.00</td><td>Actual</td></tr>
+          <tr><td>Travel recorded</td><td class="amt">$0.00</td><td>Actual</td></tr>
+          <tr class="check-row"><td>Check</td><td class="amt">$0.00</td><td>✓ reconciled</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h" id="tracker-budget"><span class="sub-eyebrow">3.2</span>Budget Tracker</h3>
+    <div class="badges"><span class="badge locked">🔒 Fully formula-driven — never type budget numbers here</span></div>
+    <div class="body-copy">
+      <p>A clean, read-only mirror of whatever you've typed into the <a href="#setup">Budgets</a> sheet. It groups your annual plan by section (Expenses, Income, Savings) and category, with a <strong>Total</strong> column and a <strong>%</strong> column showing what share of your income each thing represents.</p>
+      <p>It's the easiest place to sanity-check a whole year of budgeting in one glance — for example, seeing that you've planned to spend 89% of your income and save the remaining 11% before you've locked in a single month. Think of it as the "does this plan make sense" view; if a number here looks wrong, the fix always happens back on Budgets.</p>
+    </div>
+
+    <h3 class="sub-h" id="tracker-monthly"><span class="sub-eyebrow">3.3</span>Monthly Tracker</h3>
+    <div class="badges">
+      <span class="badge locked">🔒 Formula-driven — don't type numbers here</span>
+      <span class="badge edit">✏️ Two cells you CAN edit: Blank Category names</span>
+      <span class="badge dropdown">▾ Type a month ("Jun 2026"), pick a Persona</span>
+    </div>
+    <div class="body-copy">
+      <p>Filters work like the Yearly Tracker, with one difference: instead of clicking a dropdown for the period, you <strong>type the month directly</strong> — e.g. <span class="mono">Jun 2026</span> or <span class="mono">Aug 2026</span> — then choose a Persona. At the top you'll see your planned savings for the month and where you've actually landed — over or under. Below that, every category shows Planned, Actual, Difference, and a <strong>%</strong> column for how much budget is left.</p>
+    </div>
+
+    <p class="sub-eyebrow" style="margin:28px 0 6px;">Reading the % column</p>
+    <p style="margin-bottom:6px;">Conditional formatting does the thinking for you — glance at the colour, not the number.</p>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch" style="background:var(--brick)"></span><span class="lt">Below 0%</span><p>Gone over budget. Time to either tighten up or revisit the plan.</p></div>
+      <div class="legend-item"><span class="swatch" style="background:var(--clay)"></span><span class="lt">0–20% left</span><p>Nearly spent. Worth a glance before the month ends.</p></div>
+      <div class="legend-item"><span class="swatch" style="background:var(--gold)"></span><span class="lt">20–50% left</span><p>On track, keep going as planned.</p></div>
+      <div class="legend-item"><span class="swatch" style="background:#EDEBE2"></span><span class="lt">Over 50% left</span><p>Comfortably under budget — no highlight needed.</p></div>
+    </div>
+    <div class="sheet-wrap">
+      <div class="sheet-cap">Worked example — June 2026, one row per colour band</div>
+      <table class="sheet-table">
+        <thead class="headerrow"><tr><th>Category</th><th class="amt">Planned</th><th class="amt">Actual</th><th class="amt">Diff.</th><th class="amt">%</th></tr></thead>
+        <tbody>
+          <tr><td>Food</td><td class="amt">$400.00</td><td class="amt">$410.00</td><td class="amt neg">−$10.00</td><td class="amt"><span class="pct-chip brick">−2.5%</span></td></tr>
+          <tr class="zebra"><td>Groceries</td><td class="amt">$350.00</td><td class="amt">$300.00</td><td class="amt pos">$50.00</td><td class="amt"><span class="pct-chip clay">14.3%</span></td></tr>
+          <tr><td>Dining/Drinks</td><td class="amt">$150.00</td><td class="amt">$90.00</td><td class="amt pos">$60.00</td><td class="amt"><span class="pct-chip gold">40.0%</span></td></tr>
+          <tr class="zebra"><td>Shopping</td><td class="amt">$150.00</td><td class="amt">$40.00</td><td class="amt pos">$110.00</td><td class="amt"><span class="pct-chip grey">73.3%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub-eyebrow" style="margin:28px 0 6px;">The pivot table on the right</p>
+    <p>Next to the tables sits a pivot table breaking down exactly which transactions make up the actuals — filter it by Month, Persona, or Category (try "Shopping") to see precisely where that category's money went.</p>
+    <div class="callout warn">
+      <span class="ct-label">⚠ When the pivot table stops matching</span>
+      <p>If the pivot table numbers no longer match the tables beside it, the pivot's data range has fallen behind your growing Transactions sheet — it currently only "knows about" rows <span class="mono">B4:I962</span>. Add another 1,000 transaction rows over the next six months, and you'll need to stretch that range to <span class="mono">B4:I1962</span>.</p>
+      <p><strong>To fix it:</strong> click anywhere inside the pivot table → in the sidebar, click the pencil icon next to the data range → update it (e.g. <span class="mono">Transactions!B4:I1962</span>) → press Enter.</p>
+      <p><strong>Then rebuild the filter buttons (slicers):</strong> right-click each existing slicer and choose <em>Delete slicer</em> (or select it and press <span class="mono">Delete</span>). Then go to <em>Insert → Slicer</em>, draw it near the pivot table, set its data range to match the new pivot range, and choose the column it should filter (Month, Persona, or Category). Repeat for each slicer you had.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. YEAR-END ============ -->
+  <section class="wrap" id="year-end">
+    <div class="kicker">Section 4</div>
+    <h2>Year-End</h2>
+    <p class="dek">The Yearly Tracker tab is named after a year for a reason — here's the clean way to roll it over without losing your history.</p>
+
+    <div class="steps-row">
+      <div class="step-card"><div class="sc-num">STEP 1</div><h4>Duplicate the tab</h4><p>Right-click the Yearly Tracker tab → Duplicate. This copy becomes your permanent record of the closing year.</p></div>
+      <div class="step-card"><div class="sc-num">STEP 2</div><h4>Freeze it as values</h4><p>Select the whole duplicate, copy it, then Paste special → Values only, right back over itself. It stops recalculating and becomes a snapshot.</p></div>
+      <div class="step-card"><div class="sc-num">STEP 3</div><h4>Rename the snapshot</h4><p>Rename the frozen copy "Yearly Tracker (2026)" — or whichever year it just closed out.</p></div>
+      <div class="step-card"><div class="sc-num">STEP 4</div><h4>Roll the original forward</h4><p>On the original (still fully live) tab, flip the Year filter to 2027. It keeps working exactly as before, now reading next year's data.</p></div>
+    </div>
+
+    <div class="callout note">
+      <span class="ct-label">ℹ Don't forget these two</span>
+      <p>Before the new year's numbers will calculate anywhere, extend <strong>Map → Month Map and Year Map</strong> with twelve new rows each, and add a fresh set of rows to <strong>Budgets</strong> for every month of the new year. Do this before you start entering January's transactions.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. TROUBLESHOOTING ============ -->
+  <section class="wrap" id="troubleshooting">
+    <div class="kicker">Section 5</div>
+    <h2>Troubleshooting</h2>
+
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>A transaction shows UNMAPPED, highlighted red</h4>
+      <p>The sheet has never seen that exact description before. Copy it into Map → Description Map, choose a category, and confirm the Duplicate column says N. Every matching row updates itself the moment you save. See <a href="#setup">Setup → The Map sheet</a>.</p></div>
+    </div>
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>The Check on the Yearly Tracker won't land on $0.00</h4>
+      <p>Something for that month is either missing from Transactions, dated outside the month, or hasn't had its Savings line entered yet. Re-check every transaction landed in the right month before adding (or re-adding) the Cash savings row. See <a href="#monthly-process">Monthly Process → Reading the Check</a>.</p></div>
+    </div>
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>The resort macro shows an error, or the shortcut does nothing</h4>
+      <p>Open <span class="mono">Extensions → Apps Script</span> and re-paste the code from <a href="#monthly-process">Monthly Process → The resort macro</a> over whatever's there — it's written to recover automatically from a missing filter, which is the most common cause. If the shortcut itself does nothing, check <span class="mono">Extensions → Macros → Manage macros</span> and confirm <span class="mono">ResortTransactions</span> is still assigned to it.</p></div>
+    </div>
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>The Monthly Tracker's pivot table doesn't match the tables next to it</h4>
+      <p>The pivot's data range has fallen behind your growing Transactions sheet. See <a href="#tracker-monthly">Trackers → Monthly Tracker</a> for the exact steps, including rebuilding the slicers.</p></div>
+    </div>
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>A category's spending seems to have vanished from one Tracker</h4>
+      <p>Almost always a renamed Blank Category that wasn't updated consistently everywhere. See <a href="#setup">Setup → Personalising it</a>.</p></div>
+    </div>
+    <div class="faq-item">
+      <span class="q-mark">Q.</span>
+      <div><h4>I just want to look something up — which sheet do I open?</h4>
+      <p>Quick "how am I doing this month" → Monthly Tracker. Quick "how's the whole year shaping up" → Yearly Tracker. Anything about what something cost or where money went → the pivot table inside Monthly Tracker.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="wrap">Built to make this spreadsheet make sense to whoever inherits it next.</div>
+</footer>
+
+<script>
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.navtab[data-target]'));
+    var sections = tabs.map(function(t){ return document.getElementById(t.dataset.target); }).filter(Boolean);
+
+    function setActive(id){
+      tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.target === id); });
+    }
+
+    if('IntersectionObserver' in window){
+      var observer = new IntersectionObserver(function(entries){
+        var visible = entries.filter(function(e){ return e.isIntersecting; });
+        if(visible.length){
+          visible.sort(function(a,b){ return b.intersectionRatio - a.intersectionRatio; });
+          setActive(visible[0].target.id);
+        }
+      }, {rootMargin:'-15% 0px -55% 0px', threshold:[0, .1, .25, .5, .75, 1]});
+      sections.forEach(function(s){ observer.observe(s); });
+    }
+
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){ setActive(t.dataset.target); });
+    });
+  })();
+</script>
+
+</body>
+</html>
